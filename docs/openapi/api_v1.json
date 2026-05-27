@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Healsmind API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Service status"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Start login flow",
+        "responses": {
+          "200": {
+            "description": "Token payload"
+          }
+        }
+      }
+    }
+  }
+}
