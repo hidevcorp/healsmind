@@ -10,9 +10,20 @@ use App\Core\Router;
 
 require_once dirname(__DIR__) . '/app/Core/bootstrap.php';
 
-$config = require dirname(__DIR__) . '/config/app.php';
-$dbConfig = require dirname(__DIR__) . '/config/db.php';
+set_exception_handler(static function (Throwable $exception): void {
+    http_response_code(500);
+    header('Content-Type: application/json');
 
+    echo json_encode([
+        'success' => false,
+        'message' => 'Internal Server Error',
+        'data' => [],
+        'errors' => ['exception' => [$exception->getMessage()]],
+        'meta' => ['timestamp' => gmdate(DATE_ATOM)],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+});
+
+$dbConfig = require dirname(__DIR__) . '/config/db.php';
 DB::init($dbConfig);
 
 $router = new Router('/api/v1');
